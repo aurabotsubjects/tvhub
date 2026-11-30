@@ -302,6 +302,10 @@ body{overflow:hidden}
 
 .vstage.focused3d .dimmer{background:rgba(5,0,20,.14);backdrop-filter:none}
 
+.it.m-fishing .mdot{position:absolute;left:5.5%;top:calc(52% - 14px);width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #ff3b6b;box-shadow:0 0 0 0 rgba(255,59,107,.7),0 0 12px #ff3b6b;animation:mdp 1.2s infinite;pointer-events:none;z-index:3;box-sizing:border-box}
+@keyframes mdp{0%{box-shadow:0 0 0 0 rgba(255,59,107,.7),0 0 12px #ff3b6b}100%{box-shadow:0 0 0 22px rgba(255,59,107,0),0 0 12px #ff3b6b}}
+.it.m-fishing.focus .mdot{display:none}
+
 </style>
 </head>
 <body>
@@ -601,7 +605,7 @@ const Stage=(function(){
   function buildWater(){
     let d='M0 18'; for(let i=0;i<8;i++) d+='Q'+(i*400+100)+' 0 '+(i*400+200)+' 18T'+(i*400+400)+' 18'; d+='V36H0Z';
     layer.appendChild(el('div','waves','<svg viewBox="0 0 3200 36" preserveAspectRatio="none"><path d="'+d+'" fill="#1688e0"/></svg>'));
-    layer.appendChild(el('div','dock','🎣 Tap up here to cast your line!<small>Hook a fish to read its message</small>'));
+    layer.appendChild(el('div','dock','🎣 Tap up here to cast your line!<small>Hit a fish’s glowing dot with your hook to reel it in</small>'));
     for(let i=0;i<14;i++){ const b=el('div','bub'); const s=rnd(10,28); b.style.cssText='left:'+rnd(2,98)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+rnd(7,15)+'s;animation-delay:'+(-rnd(0,15))+'s'; layer.appendChild(b); }
   }
   function emptyCheck(){ const n=S.count(); const t={shapes2d:'Shapes will float in here',shapes3d:'3D shapes will float in here',postit:'Post-its will stick here',flip:'Notes will stick here',balloon:'Balloons will float up here',fishing:'Fish will swim in here'}[mode]||'';
@@ -627,7 +631,7 @@ const Stage=(function(){
     if(it.mode==='balloon'){ st.sp=it.sp||rnd(42,70); st.bx=it.bx||rnd(.08,.92); st.ph=rnd(0,6.3); const L=VH+st.h+80; st.t0=fresh?now():now()-rnd(0,L/st.sp)*1000; }
     const e=st.el=el('div','it m-'+it.mode); e.dataset.id=it.id; e.style.width=st.w+'px'; e.style.height=st.h+'px';
     const face=el('div','face'); let host=face;
-    if(it.mode==='fishing'){ const dw=el('div','dirw'); dw.style.cssText='position:absolute;inset:0'; dw.appendChild(face); e.appendChild(dw); st.dw=dw; } else e.appendChild(face);
+    if(it.mode==='fishing'){ const dw=el('div','dirw'); dw.style.cssText='position:absolute;inset:0'; dw.appendChild(face); dw.appendChild(el('div','mdot')); e.appendChild(dw); st.dw=dw; } else e.appendChild(face);
     const f1=new Image(); f1.className='f1'; f1.draggable=false; f1.src=it.mode==='fishing'?plainFish(it.color||'#48dbfb'):it.img; face.appendChild(f1);
     if(it.mode==='flip'||it.mode==='fishing'){ const f2=new Image(); f2.className='f2'; f2.draggable=false; f2.src=it.mode==='fishing'?it.img:it.img2; face.appendChild(f2); }
     if(it.mode==='fishing'){ face.style.cssText+=';transform-style:preserve-3d'; f1.style.cssText+=';backface-visibility:hidden;-webkit-backface-visibility:hidden'; }
@@ -728,7 +732,7 @@ const Stage=(function(){
     const it=st.it; fbar.innerHTML=''; const by=el('div','byline',opts.showNames&&it.name?'by '+esc(it.name):(it.mode==='fishing'?'You caught one! 🎣':'')); if(by.textContent) fbar.appendChild(by);
     if(it.mode==='flip'){ const b=el('button','flip','🔄 Flip'); b.onclick=()=>{ const s=E.get(focusId); if(s&&s.el) s.el.classList.toggle('flipped'); sndTick(); }; fbar.appendChild(b); }
     if(S.H.canDelete&&S.H.canDelete(it)){ const d=el('button','del',me.teacher?'🗑 Remove':'🗑 Take down'); d.onclick=()=>{ const id=it.id; S.unfocus(false); if(S.H.del) S.H.del(id); }; fbar.appendChild(d); }
-    const c=el('button','',it.mode==='fishing'?'🐟 Let it go':'✖ Close'); c.onclick=()=>S.unfocus(true); fbar.appendChild(c); fbar.classList.add('on');
+    const c=el('button','',it.mode==='fishing'?'🐟 Throw back':'✖ Close'); c.onclick=()=>S.unfocus(true); fbar.appendChild(c); fbar.classList.add('on');
   }
 
   /* ---------- balloons ---------- */
@@ -747,13 +751,13 @@ const Stage=(function(){
     c.e.style.left=x+'px'; layer.appendChild(c.e); casts.push(c); sndTick();
   };
   function stepCast(c,dt){
-    if(c.ph==='down'){ c.y+=560*dt; if(!c.splashed&&c.y>=WATER){ c.splashed=true; const s=el('div','splash'); s.style.cssText='left:'+c.x+'px;top:'+WATER+'px'; layer.appendChild(s); setTimeout(()=>s.remove(),750); sndSplash(); } if(c.y>=VH-80){ c.y=VH-80; c.ph='wait'; c.w=.5; } }
+    if(c.ph==='down'){ c.y+=560*dt; if(!c.splashed&&c.y>=WATER){ c.splashed=true; const s=el('div','splash'); s.style.cssText='left:'+c.x+'px;top:'+WATER+'px'; layer.appendChild(s); setTimeout(()=>s.remove(),750); sndSplash(); } if(c.y>=VH-80){ c.y=VH-80; c.ph='wait'; c.w=1.1; } }
     else if(c.ph==='wait'){ c.w-=dt; if(c.w<=0) c.ph='up'; }
     else { c.y-=680*dt; if(c.y<=0){ c.e.remove(); return false; } }
     c.ln.style.height=c.y+'px'; c.hk.style.cssText='position:absolute;left:0;top:'+c.y+'px'; c.hk.firstChild.style.top='0'; 
     if(c.mine&&c.y>WATER&&focusId==null){
       for(const st of E.values()){ if(st.it.mode!=='fishing'||st.dead||!st.el||st.el.classList.contains('hid')||(st.it.lock&&st.it.lock.cid!==me.cid)) continue;
-        const mx=st.x+(st.dir===1?-1:1)*st.w*.4, my=st.y; if(Math.hypot(mx-c.x,my-c.y-22)<52){ c.e.remove(); sndSplash(); const id=st.it.id; setTimeout(()=>openTap(id),60); return false; } }
+        const mx=st.x+(st.dir===1?-1:1)*st.w*.425, my=st.y+st.h*.02; if(Math.hypot(mx-c.x,my-(c.y+28))<46){ c.e.remove(); sndSplash(); const id=st.it.id; setTimeout(()=>openTap(id),60); return false; } }
     }
     return true;
   }
@@ -875,7 +879,7 @@ function openRoom(code){
   Stage.mount($('t-wrap'),{cid:'teacher',teacher:true}); Stage.H=teacherHooks(); Stage.setOpts({showNames:T.set.names}); Stage.setMode(T.set.mode);
   for(const it of T.items.values()) Stage.add(it,false);
   title($('t-logo'),'OUR SPACE',300);
-  buildTbar(); startPeer(); setInterval(tTick,1000); renderTbar();
+  buildTbar(); startPeer(); setInterval(tTick,1000); setInterval(()=>{ try{ if(T.peer&&T.peer.disconnected&&!T.peer.destroyed) T.peer.reconnect(); }catch(e){} },5000); renderTbar();
   $('qrc').querySelector('.min-btn').onclick=()=>{ $('qrc').classList.toggle('min'); $('qrc').querySelector('.min-btn').textContent=$('qrc').classList.contains('min')?'Show join code':'Hide'; };
 }
 function joinUrl(){ return location.origin+location.pathname+'?room='+T.code; }
@@ -924,7 +928,7 @@ function syncPlayer(p){ for(const it of modeItems()) if(!p.sent.has(it.id)){ p.s
 function pumpQ(p){ const it=p.q.shift(); if(!it){ p.qt=0; return; } if(p.conn&&p.conn.open&&T.items.has(it.id)) sendTo(p,{t:'add',it:{...it,lock:it.lock||null}}); p.qt=setTimeout(()=>pumpQ(p),30); }
 function onConn(conn){
   const md=conn.metadata||{}; const cid=String(md.clientId||conn.peer).slice(0,40);
-  conn.on('open',()=>{ const p=T.players.get(cid); if(p){ if(p.conn&&p.conn!==conn&&p.conn.open){ p.conn.__replaced=true; try{p.conn.close();}catch(e){} } p.conn=conn; p.online=true; renderTbar(); } });
+  conn.on('open',()=>{ const p=T.players.get(cid); if(p){ const old=p.conn; if(old&&old!==conn&&old.open){ old.__replaced=true; if(p.iid&&md.iid&&p.iid!==md.iid){ try{old.send({t:'moved'});}catch(e){} setTimeout(()=>{ try{old.close();}catch(e){} },250); } else { try{old.close();}catch(e){} } } if(md.iid) p.iid=md.iid; p.conn=conn; p.online=true; renderTbar(); } });
   conn.on('data',d=>{ if(d&&typeof d==='object') onStudent(conn,cid,d); });
   conn.on('close',()=>{ if(conn.__replaced) return; const p=T.players.get(cid); if(p&&p.conn===conn){ p.online=false; releaseAll(cid); renderTbar(); } });
   conn.on('error',e=>console.warn('conn error',e));
@@ -934,7 +938,7 @@ function onStudent(conn,cid,d){
   if(d.t==='ping'){ try{ conn.send({t:'pong'}); }catch(e){} return; }
   if(d.t==='hello'){
     const name=cleanName(d.name); let p=T.players.get(cid);
-    if(!p){ if(!name){ try{ conn.send({t:'state',needName:true,set:T.set,ids:[],locks:[]}); }catch(e){} return; } p={cid,name,conn,online:true,sent:new Set(),q:[],qt:0}; T.players.set(cid,p); beep(660,.1); }
+    if(!p){ if(!name){ try{ conn.send({t:'state',needName:true,set:T.set,ids:[],locks:[]}); }catch(e){} return; } p={cid,name,conn,iid:(conn.metadata||{}).iid||'',online:true,sent:new Set(),q:[],qt:0}; T.players.set(cid,p); beep(660,.1); }
     if(name) p.name=name; p.conn=conn; p.online=true; if(Array.isArray(d.have)) for(const id of d.have) if(T.items.has(id)) p.sent.add(id);
     sendTo(p,stateFor(p)); syncPlayer(p); renderTbar(); return;
   }
@@ -990,7 +994,7 @@ function openStudents(){
   const rows=()=>[...T.players.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>'<div class="rowp"><span class="dot'+(p.online?' on':'')+'"></span><b>'+esc(p.name)+'</b><span>'+mineCount(p.cid)+' on screen</span><button data-rm="'+p.cid+'">Remove theirs</button><button data-kick="'+p.cid+'">Kick</button></div>').join('')||'<p>Nobody has joined yet.</p>';
   const m=modal('<h2>Students</h2><div id="ms-list" style="text-align:left"></div><div><button class="btn lime" id="ms-ok">Done</button></div>'); const L=m.querySelector('#ms-list');
   const draw=()=>{ L.innerHTML=rows(); L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ const c=b.dataset.rm; for(const it of [...T.items.values()]) if(it.cid===c) removeItem(it.id); draw(); });
-    L.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{ const c=b.dataset.kick, p=T.players.get(c); if(!p) return; sendTo(p,{t:'kick'}); for(const it of [...T.items.values()]) if(it.cid===c) removeItem(it.id); T.players.delete(c); renderTbar(); draw(); }); };
+    L.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{ const c=b.dataset.kick, p=T.players.get(c); if(!p) return; const mm=modal('<h2>Kick '+esc(p.name)+'?</h2><p>They will be removed from the room.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn ghost" id="k-no">Cancel</button><button class="btn danger" id="k-yes">Kick</button></div>'); mm.querySelector('#k-no').onclick=()=>mm.remove(); mm.querySelector('#k-yes').onclick=()=>{ mm.remove(); sendTo(p,{t:'kick'}); for(const it of [...T.items.values()]) if(it.cid===c) removeItem(it.id); T.players.delete(c); renderTbar(); draw(); }; }); };
   draw(); m.querySelector('#ms-ok').onclick=()=>m.remove();
 }
 
@@ -999,7 +1003,7 @@ function openStudents(){
    ===================================================================== */
 function initStudent(code){
   hide('landing'); show('s-join'); title($('j-title'),'JOIN THE SPACE',160);
-  const S={ code, cid:lsGet('os_cid')||('c'+rid(12)), name:lsGet('os_name')||'', joined:false, kicked:false, set:{mode:'shapes2d',limit:3,expire:0,names:true,paused:false}, conn:null, peer:null, tries:0, mounted:false };
+  const IID='i'+rid(8); const S={ code, cid:lsGet('os_cid')||('c'+rid(12)), name:lsGet('os_name')||'', joined:false, kicked:false, set:{mode:'shapes2d',limit:3,expire:0,names:true,paused:false}, conn:null, peer:null, tries:0, mounted:false };
   lsSet('os_cid',S.cid); window.__S=S;
   const send=o=>{ try{ if(S.conn&&S.conn.open) S.conn.send(o); }catch(e){} };
   const setDot=on=>{ const d=$('s-dot'); if(d) d.classList.toggle('on',!!on); };
@@ -1044,6 +1048,7 @@ function initStudent(code){
     else if(d.t==='cast'){ Stage.cast(d.x,false,d.name); }
     else if(d.t==='ack'){ clearTimeout(CR.ackT); if(CR.on) closeCreator(true); sndAdd(); toast('Added! ✨'); renderAdd(); }
     else if(d.t==='rej'){ clearTimeout(CR.ackT); const why={paused:'Your teacher has paused adding.',full:'You’ve used all your entries.',mode:'The activity changed.',img:'That picture was too big. Try again.'}[d.why]||'Couldn’t add that.'; toast(why,4000); if(d.why!=='img'&&CR.on) closeCreator(true); else if(CR.on) $('s-create').classList.add('on'); Stage.cancelPlace(); }
+    else if(d.t==='moved'){ S.kicked=true; clearInterval(hbT); clearTimeout(S._rt); try{ S.peer&&S.peer.destroy(); }catch(e){} if(CR.on) closeCreator(true); modal('<h2>Open somewhere else</h2><p>Your name joined this room from another tab or device, so this one was paused.</p><div><button class="btn cyan" onclick="location.reload()">Use this one instead</button></div>'); }
     else if(d.t==='kick'||d.t==='end'){ S.kicked=true; clearInterval(S.hb); try{ S.peer&&S.peer.destroy(); }catch(e){} if(CR.on) closeCreator(true); const m=modal('<h2>'+(d.t==='end'?'The room has ended':'You were removed from the room')+'</h2><p>Thanks for joining in!</p><div><button class="btn cyan" onclick="location.href=location.pathname">OK</button></div>'); }
   }
 
@@ -1054,13 +1059,13 @@ function initStudent(code){
   function retryOrFail(msg,maxTries){ if(S.kicked) return; if(S.joined){ reconnectSoon(); return; } S.tries=(S.tries||0)+1;
     if(S.tries<(maxTries||JOIN_TRIES)){ joinStatus('Connecting… try '+(S.tries+1)+' of '+(maxTries||JOIN_TRIES),S.tries>=2?'Still trying. Hang on, this can take a moment on busy Wi-Fi…':''); setTimeout(connect,600+S.tries*700); }
     else failed(msg+(S.tries>=JOIN_TRIES?' Tip: turn Wi-Fi off and on, or move closer to the router, then press Join again.':'')); }
-  function hello(){ send({t:'hello',name:S.name,have:Stage.ids()}); }
+  function hello(){ send({t:'hello',name:S.name,iid:IID,have:Stage.ids()}); }
   function connect(){
     if(S.kicked) return; clearTimeout(S._rt); clearTimeout(attemptT); const my=++gen; try{ S.peer&&S.peer.destroy(); }catch(e){}
     if(typeof Peer==='undefined'){ failed('The connection library could not load. Your school network may be blocking it. Ask your teacher.'); return; }
     const peer=S.peer=new Peer(undefined,PEER_OPTS); const alive=()=>my===gen&&!S.kicked; const wait=12000+Math.min(S.tries||0,4)*4000;
     attemptT=setTimeout(()=>{ if(alive()&&!(S.conn&&S.conn.open)) retryOrFail('Couldn’t reach your teacher. Check the room code and your Wi-Fi.'); },wait);
-    peer.on('open',()=>{ if(!alive()) return; const conn=S.conn=peer.connect(ID_PREFIX+code,{metadata:{clientId:S.cid,name:S.name},reliable:true}); let gotState=false, helloT=null;
+    peer.on('open',()=>{ if(!alive()) return; const conn=S.conn=peer.connect(ID_PREFIX+code,{metadata:{clientId:S.cid,name:S.name,iid:IID},reliable:true}); let gotState=false, helloT=null;
       const hi=()=>{ if(gotState||!conn.open||!alive()){ clearInterval(helloT); return; } hello(); };
       conn.on('open',()=>{ if(!alive()) return; clearTimeout(attemptT); const first=!S.joined; S.joined=true; S.tries=0; backoff=0; lastRx=Date.now(); setDot(true); hi(); helloT=setInterval(hi,1500); startHeartbeat(); if(first){ hide('s-join'); show('s-space'); mount(); Stage.fit(); } });
       conn.on('data',d=>{ lastRx=Date.now(); if(d&&d.t==='state'&&!d.needName){ if(!gotState){ gotState=true; clearInterval(helloT); } } onData(d); });
