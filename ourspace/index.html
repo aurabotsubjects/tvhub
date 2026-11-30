@@ -351,6 +351,7 @@ body{overflow:hidden}
     <span class="sp"></span>
     <span class="codechip" id="t-code">…</span>
     <button class="tbtn" id="b-set">⚙ Settings</button>
+    <button class="tbtn" id="b-lock" style="display:none">🔓 Lock notes</button>
     <button class="tbtn" id="b-pause">⏸ Pause adding</button>
     <button class="tbtn" id="b-students">👥 Students</button>
     <button class="tbtn" id="b-clear">🧹 Clear</button>
@@ -842,7 +843,7 @@ const Stage=(function(){
 /* =====================================================================
    TEACHER
    ===================================================================== */
-const T={ code:'', set:{ mode:'shapes2d', limit:3, expire:0, names:true, paused:false }, items:new Map(), players:new Map(), zc:10, peer:null, open:false, retries:0, saveT:0 };
+const T={ code:'', set:{ mode:'shapes2d', limit:3, expire:0, names:true, paused:false, lockMoves:false }, items:new Map(), players:new Map(), zc:10, peer:null, open:false, retries:0, saveT:0 };
 const LIMITS=[[1,'1'],[2,'2'],[3,'3'],[5,'5'],[10,'10'],[0,'No limit']];
 const EXPIRES=[[0,'Off'],[30,'30 sec'],[60,'1 min'],[120,'2 min'],[300,'5 min'],[600,'10 min']];
 
@@ -861,6 +862,8 @@ function settingsForm(host,draft,onChange){
   f.appendChild(seg('Remove each note automatically after',EXPIRES,'expire','Timed from when it was added. “Off” keeps everything until you remove it.'));
   const nw=document.createElement('div'); nw.className='field'; nw.innerHTML='<label>Names</label><label class="check"><input type="checkbox" '+(draft.names?'checked':'')+'><span>Show the student’s name on their note / object</span></label>';
   nw.querySelector('input').onchange=e=>{ draft.names=e.target.checked; onChange('names'); }; f.appendChild(nw);
+  const lw=document.createElement('div'); lw.className='field'; lw.innerHTML='<label>Post-its &amp; Back &amp; Front</label><label class="check"><input type="checkbox" '+(draft.lockMoves?'checked':'')+'><span>🔒 Lock notes so only I can move them</span></label>';
+  lw.querySelector('input').onchange=e=>{ draft.lockMoves=e.target.checked; onChange('lockMoves'); }; f.appendChild(lw);
   host.appendChild(cards); host.appendChild(f);
 }
 
@@ -895,7 +898,7 @@ function startPeer(){
 }
 function buildTbar(){
   $('t-mode').innerHTML=MODES[T.set.mode].e+' '+MODES[T.set.mode].name;
-  $('b-set').onclick=openSettings; $('b-pause').onclick=()=>{ T.set.paused=!T.set.paused; pushSettings(); renderTbar(); toast(T.set.paused?'Students can’t add right now':'Students can add again'); };
+  $('b-set').onclick=openSettings; $('b-lock').onclick=()=>{ T.set.lockMoves=!T.set.lockMoves; if(T.set.lockMoves) for(const it of T.items.values()) if(it.lock&&it.lock.cid!=='teacher') setLock(it,null); pushSettings(); renderTbar(); toast(T.set.lockMoves?'Locked: only you can move the notes':'Unlocked: students can move notes again'); }; $('b-pause').onclick=()=>{ T.set.paused=!T.set.paused; pushSettings(); renderTbar(); toast(T.set.paused?'Students can’t add right now':'Students can add again'); };
   $('b-clear').onclick=()=>{ const m=modal('<h2>Clear everything?</h2><p>This removes every '+MODES[T.set.mode].name.toLowerCase()+' entry from the space.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn ghost" id="mc-no">Cancel</button><button class="btn danger" id="mc-yes">Clear all</button></div>');
     m.querySelector('#mc-no').onclick=()=>m.remove(); m.querySelector('#mc-yes').onclick=()=>{ for(const it of [...T.items.values()]) if(it.mode===T.set.mode) removeItem(it.id); m.remove(); }; };
   $('b-students').onclick=openStudents;
@@ -908,12 +911,13 @@ function renderTbar(){
   $('t-mode').innerHTML=MODES[T.set.mode].e+' '+MODES[T.set.mode].name;
   const online=[...T.players.values()].filter(p=>p.online).length; if(online>0&&!T.qrAuto){ T.qrAuto=1; const q=$('qrc'); if(q&&!q.classList.contains('min')){ q.classList.add('min'); q.querySelector('.min-btn').textContent='Show join code'; } } const n=[...T.items.values()].filter(i=>i.mode===T.set.mode).length;
   $('t-stat').textContent='🧑‍🎓 '+online+'  ·  '+MODES[T.set.mode].e+' '+n;
+  const bl=$('b-lock'); bl.style.display=(T.set.mode==='postit'||T.set.mode==='flip')?'':'none'; bl.textContent=T.set.lockMoves?'🔒 Notes locked':'🔓 Lock notes'; bl.classList.toggle('warn',!!T.set.lockMoves);
   $('b-pause').textContent=T.set.paused?'▶ Allow adding':'⏸ Pause adding'; $('b-pause').classList.toggle('warn',T.set.paused);
   $('b-mute').textContent=MUTED?'🔇':'🔊';
 }
 function openSettings(){
   const m=modal('<h2>Room settings</h2><div id="ms-form" style="display:flex;flex-direction:column;gap:16px;text-align:left"></div><div><button class="btn lime" id="ms-ok">Done</button></div>'); m.querySelector('.box').style.maxWidth='860px'; m.querySelector('.box').style.maxHeight='92vh'; m.querySelector('.box').style.overflow='auto';
-  const draft={...T.set}; settingsForm(m.querySelector('#ms-form'),draft,key=>{ const modeChanged=key==='mode'&&draft.mode!==T.set.mode; Object.assign(T.set,{limit:draft.limit,expire:draft.expire,names:draft.names}); if(modeChanged) setMode(draft.mode); pushSettings(); renderTbar(); });
+  const draft={...T.set}; settingsForm(m.querySelector('#ms-form'),draft,key=>{ const modeChanged=key==='mode'&&draft.mode!==T.set.mode; Object.assign(T.set,{limit:draft.limit,expire:draft.expire,names:draft.names,lockMoves:draft.lockMoves}); if(modeChanged) setMode(draft.mode); pushSettings(); renderTbar(); });
   m.querySelector('#ms-ok').onclick=()=>m.remove();
 }
 function setMode(mo){ T.set.mode=mo; Stage.setMode(mo); for(const p of T.players.values()){ p.sent=new Set(); } pushSettings(); for(const p of T.players.values()) syncPlayer(p); }
@@ -947,7 +951,7 @@ function onStudent(conn,cid,d){
   const it=T.items.get(d.id);
   if(d.t==='lock'){ if(!it||!(sticky(it.mode)||it.mode==='fishing')) return; if(!it.lock||it.lock.cid===cid){ setLock(it,{cid,name:p.name}); } else sendTo(p,{t:'lockno',id:it.id}); }
   else if(d.t==='unlock'){ if(it&&it.lock&&it.lock.cid===cid) setLock(it,null); }
-  else if(d.t==='move'){ if(!it||!sticky(it.mode)||!it.lock||it.lock.cid!==cid) return; const x=clamp(+d.x,40,VW-40), y=clamp(+d.y,40,VH-40); it.x=x; it.y=y; it.z=Math.max(it.z||0,++T.zc); it.lock.at=Date.now(); Stage.move(it.id,x,y,it.z); bcast({t:'move',id:it.id,x,y,z:it.z},cid); if(d.final) saveState(); }
+  else if(d.t==='move'){ if(T.set.lockMoves||!it||!sticky(it.mode)||!it.lock||it.lock.cid!==cid) return; const x=clamp(+d.x,40,VW-40), y=clamp(+d.y,40,VH-40); it.x=x; it.y=y; it.z=Math.max(it.z||0,++T.zc); it.lock.at=Date.now(); Stage.move(it.id,x,y,it.z); bcast({t:'move',id:it.id,x,y,z:it.z},cid); if(d.final) saveState(); }
   else if(d.t==='pop'){ if(it&&it.mode==='balloon'){ Stage.pop(it.id,false); bcast({t:'pop',id:it.id},cid); } }
   else if(d.t==='cast'){ if(T.set.mode==='fishing'){ const x=clamp(+d.x,20,VW-20); Stage.cast(x,false,p.name); bcast({t:'cast',x,name:p.name},cid); } }
   else if(d.t==='del'){ if(it&&it.cid===cid) removeItem(it.id); }
@@ -1003,7 +1007,7 @@ function openStudents(){
    ===================================================================== */
 function initStudent(code){
   hide('landing'); show('s-join'); title($('j-title'),'JOIN THE SPACE',160);
-  const IID='i'+rid(8); const S={ code, cid:lsGet('os_cid')||('c'+rid(12)), name:lsGet('os_name')||'', joined:false, kicked:false, set:{mode:'shapes2d',limit:3,expire:0,names:true,paused:false}, conn:null, peer:null, tries:0, mounted:false };
+  const IID='i'+rid(8); const S={ code, cid:lsGet('os_cid')||('c'+rid(12)), name:lsGet('os_name')||'', joined:false, kicked:false, set:{mode:'shapes2d',limit:3,expire:0,names:true,paused:false,lockMoves:false}, conn:null, peer:null, tries:0, mounted:false };
   lsSet('os_cid',S.cid); window.__S=S;
   const send=o=>{ try{ if(S.conn&&S.conn.open) S.conn.send(o); }catch(e){} };
   const setDot=on=>{ const d=$('s-dot'); if(d) d.classList.toggle('on',!!on); };
@@ -1014,7 +1018,7 @@ function initStudent(code){
     Stage.H={
       tap(id){ const it=Stage.get(id); if(!it) return; if(sticky(it.mode)||it.mode==='fishing') send({t:'lock',id}); Stage.focus(id); },
       unfocus(id){ const it=Stage.get(id); if(it&&(sticky(it.mode)||it.mode==='fishing')) send({t:'unlock',id}); },
-      dragStart(id){ send({t:'lock',id}); return true; },
+      dragStart(id){ if(S.set.lockMoves){ toast('Your teacher has locked the notes'); return false; } send({t:'lock',id}); return true; },
       move(id,x,y,z,final){ send({t:'move',id,x,y,final}); if(final) send({t:'unlock',id}); },
       pop(id){ send({t:'pop',id}); }, cast(x){ send({t:'cast',x}); },
       canDelete(it){ return it.cid===S.cid; }, del(id){ send({t:'del',id}); }
