@@ -38,8 +38,8 @@ Pick **Police Description** in setup (no topic to type, just the time). Needs at
 - If the timer runs out, drawings are collected and judging starts automatically.
 
 ### Suspect pictures
-Put them in the **police** folder next to `index.html`: `01.png` to `40.png` (.jpg/.jpeg/.webp also work). Head only, plain background. The game uses whichever numbers exist. With none, it uses simple placeholder faces so you can test.
-`police/prompts.html` has the 40 ChatGPT prompts (with Copy buttons) plus 4 art prompts. Optional art, same folder: `title.png` (banner), `badge.png` (activity tile icon), `backdrop.jpg` (big-screen background), `stamp.png` (CASE CLOSED stamp).
+Put them in the **police** folder next to `index.html`: `01.png` to `80.png` (.jpg/.jpeg/.webp also work). Head only, plain background. The game uses whichever numbers exist. With none, it uses simple placeholder faces so you can test.
+`police/prompts.html` has the 80 ChatGPT prompts (with Copy buttons) plus 4 art prompts. Optional art, same folder: `title.png` (banner), `badge.png` (activity tile icon), `backdrop.jpg` (big-screen background), `stamp.png` (CASE CLOSED stamp).
 
 ## Marking
 Capitals, spaces, accents and punctuation are ignored. "Ella" matches "Ella Smith". Optional (on by default): one typo is forgiven for names of 5+ letters. Points = number of pictures you correctly named.

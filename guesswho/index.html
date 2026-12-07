@@ -1172,7 +1172,7 @@ function resultFor(p){
    One witness sees a suspect (head only) and describes it. Everyone else draws it.
    The witness picks 1st / 2nd / 3rd. Suspect pictures live in /police (01.png to 40.png).
    ===================================================================== */
-const POLICE_N=40, POLICE_DIR='police/', POLICE_EXTS=['png','jpg','jpeg','webp'], POLICE_PTS=[3,2,1];
+const POLICE_N=80, POLICE_DIR='police/', POLICE_EXTS=['png','jpg','jpeg','webp'], POLICE_PTS=[3,2,1];
 const PART={};
 function probeImg(u){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(true); i.onerror=()=>r(false); i.src=u; }); }
 async function probeFirst(base){ for(const e of POLICE_EXTS){ const u=POLICE_DIR+base+'.'+e; if(await probeImg(u)) return u; } return null; }
