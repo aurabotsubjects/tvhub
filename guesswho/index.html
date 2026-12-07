@@ -301,6 +301,46 @@ select.text option{color:#1a0b3a}
 @media (max-width:700px){ .tbar .logo{display:none} .timer{font-size:1.6rem} }
 </style>
 <style>.hubback{position:fixed;top:14px;left:14px;z-index:60;display:inline-flex;align-items:center;gap:.45em;padding:.5em 1em;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font:600 .95rem system-ui,-apple-system,"Segoe UI",sans-serif;border:2px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);transition:transform .15s,background .2s}.hubback:hover{transform:translateX(-3px) scale(1.05);background:rgba(0,0,0,.65)}</style>
+<style id="police-css">
+.poltitle{display:block;max-width:min(560px,92%);max-height:130px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));align-self:center;margin:0 auto}
+#teacher.pol .tmain{background:linear-gradient(rgba(11,5,36,.72),rgba(11,5,36,.84)),var(--pol-bg,none) center/cover}
+.mode .e img{width:64px;height:64px;object-fit:contain}
+.wanted{position:relative;background:#f4e4b8;color:#3a2200;border:6px solid #3a2200;border-radius:10px;padding:10px 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center;transform:rotate(-1.2deg)}
+.wanted .wl{font-family:var(--display);font-size:1.6rem;letter-spacing:.12em;color:#8a1010;line-height:1.1;padding-bottom:6px}
+.wanted img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#fff;border:3px solid #3a2200}
+.wanted.big{width:min(460px,100%)}
+.wanted.big img{max-height:60vh}
+.pjhead{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;width:100%;padding:8px;border-radius:18px;background:rgba(11,5,36,.94);border:2px solid var(--panel-b)}
+.pjhead .wanted{width:130px;padding:4px;border-width:3px;transform:none;flex:none}
+.pjhead .wanted img{max-height:110px}
+.pjhead .wanted .wl{font-size:.75rem;padding-bottom:2px}
+.pjhead .t{font-family:var(--display);font-size:1.05rem;line-height:1.25}
+.pjcard .meds{display:flex;gap:6px}
+.pjcard .meds button{flex:1;font-family:var(--display);font-size:1rem;padding:.6em 0;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px var(--panel-b)}
+.pjcard .meds button.on{background:linear-gradient(180deg,var(--yellow),var(--orange));color:#1a0b3a;box-shadow:0 4px 0 #a35a00}
+.pjcard.picked{border-color:var(--yellow);box-shadow:0 0 24px rgba(255,225,74,.35)}
+.pjcard .badge{position:absolute;right:8px;top:6px;font-size:2.4rem;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.livegrid{width:100%;display:grid;gap:12px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.plive{background:var(--panel);border:3px solid var(--panel-b);border-radius:18px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.plive.ok{border-color:var(--green)}
+.plive.off{opacity:.45}
+.plive .lc{aspect-ratio:4/3;background:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#bbb;font-size:2rem}
+.plive .lc img{width:100%;height:100%;object-fit:contain;display:block}
+.plive .ln{font-weight:700;text-align:center;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plive .ln small{color:var(--dim);font-weight:600}
+.polreveal{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;width:100%}
+.stampwrap{position:relative}
+.polstamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;font-family:var(--display);font-size:2.4rem;color:#d01818;border:6px solid #d01818;border-radius:12px;padding:.1em .4em;background:rgba(255,255,255,.6);animation:slam .5s 3.7s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none;white-space:nowrap}
+img.polstamp{border:0;background:none;padding:0;width:70%;max-width:320px}
+@keyframes slam{to{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:.93}}
+.toplist{display:flex;flex-direction:column;gap:14px;flex:1 1 380px;max-width:640px}
+.topcard{display:flex;gap:14px;align-items:center;background:var(--panel);border:3px solid var(--panel-b);border-radius:22px;padding:10px;opacity:0;animation:pop .6s forwards}
+.topcard .pic{width:220px;aspect-ratio:4/3;flex:none}
+.topcard .tm{font-family:var(--display);font-size:2.6rem;line-height:1}
+.topcard .tn{font-weight:700;font-size:1.6rem;line-height:1.1}
+.topcard .tp{font-family:var(--display);color:var(--yellow);font-size:1.4rem}
+.topcard.t1{border-color:var(--yellow);box-shadow:0 0 30px rgba(255,225,74,.35)}
+</style>
 </head>
 <body>
 <div id="bg"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
@@ -339,15 +379,16 @@ select.text option{color:#1a0b3a}
     <div class="modes" id="set-modes">
       <div class="mode on" data-mode="guess" role="button" tabindex="0"><div class="e">🎨</div><b>Draw &amp; Guess</b><small>Everyone draws the same thing, then guesses who drew what.</small></div>
       <div class="mode" data-mode="bingo" role="button" tabindex="0"><div class="e">🎱</div><b>Bingo</b><small>A 5×5 card of drawings. Name the artists to fill lines. Needs 25+ drawings.</small></div>
+      <div class="mode" data-mode="police" role="button" tabindex="0"><div class="e" id="police-e">🚓</div><b>Police Description</b><small>One player describes a suspect, everyone else draws. The describer picks the top 3.</small></div>
       <div class="mode soon"><div class="e">🕵️</div><b>More activities</b><small>Coming soon</small></div>
     </div>
   </div>
   <div class="card">
-    <h3>2. What should everyone draw?</h3>
-    <div class="field"><label for="set-prompt">Students will see this on their screen</label>
+    <h3 id="set-h2">2. What should everyone draw?</h3>
+    <div class="field" id="set-prompt-field"><label for="set-prompt">Students will see this on their screen</label>
       <input class="text left" id="set-prompt" maxlength="80" placeholder="e.g. Draw your favourite animal" autocomplete="off"></div>
     <div class="fields">
-      <div class="field"><label for="set-draw">⏱️ Drawing time</label><select class="text" id="set-draw"></select></div>
+      <div class="field"><label for="set-draw" id="set-draw-l">⏱️ Drawing time</label><select class="text" id="set-draw"></select></div>
       <div class="field" id="set-guess-wrap"><label for="set-guess">⏱️ Guessing time</label><select class="text" id="set-guess"></select></div>
       <div class="field hidden" id="set-bingo-wrap"><label for="set-bingo">⏱️ Bingo time</label><select class="text" id="set-bingo"></select></div>
     </div>
@@ -361,6 +402,11 @@ select.text option{color:#1a0b3a}
     </div>
     <div class="hint">Every player gets their own shuffled card of other players’ drawings. Tap a square, type who drew it, and the teacher’s screen checks it.</div>
   </div>
+  <div class="card hidden" id="set-police-card">
+    <h3>Police Description rules</h3>
+    <div class="hint">A random player becomes the <b>witness</b> and sees a suspect on their iPad only. They describe the suspect out loud and everyone else draws it (you see every drawing live on the big screen). The witness presses <b>Finished description</b>, then picks their <b>1st, 2nd and 3rd</b> favourite drawings. Points: <b>3 / 2 / 1</b>. Nobody is the witness twice until everyone has had a turn. Press <b>End game</b> when you are finished to add up the points.</div>
+    <div class="hint" style="margin-top:6px">Suspect pictures are read from the <b>police</b> folder (01.png to 40.png). If none are found, placeholder faces are used so you can still test it.</div>
+  </div>
   <div class="card">
     <h3>3. Options</h3>
     <div id="set-guess-opts" style="display:contents">
@@ -369,8 +415,8 @@ select.text option{color:#1a0b3a}
     <div class="field" id="set-slide-wrap"><label>Slideshow changes every</label>
       <div class="seg" id="set-slide" style="align-self:flex-start"></div></div>
     </div>
-    <label class="check"><input type="checkbox" id="set-typo"> Forgive one small typo in a guess (names of 5+ letters)</label>
-    <label class="check"><input type="checkbox" id="set-lock"> Lock guessing when the guess timer reaches 0</label>
+    <label class="check" id="set-typo-l"><input type="checkbox" id="set-typo"> Forgive one small typo in a guess (names of 5+ letters)</label>
+    <label class="check" id="set-lock-l"><input type="checkbox" id="set-lock"> Lock guessing when the guess timer reaches 0</label>
     <label class="check"><input type="checkbox" id="set-duo"> 👥 Let two students share one iPad (adds a “next person draws” button, so a class bigger than your iPads can all take part)</label>
   </div>
   <div class="row-actions">
@@ -400,7 +446,8 @@ select.text option{color:#1a0b3a}
         <small id="lobby-url"></small>
       </div>
       <div class="joincol">
-        <div class="promptbox"><small>Everyone will draw</small><div id="lobby-prompt">…</div></div>
+        <img class="poltitle hidden" alt="Police Description">
+        <div class="promptbox"><small id="lobby-small">Everyone will draw</small><div id="lobby-prompt">…</div></div>
         <div class="hint" id="lobby-mode" style="font-weight:600"></div>
         <h2>Players in: <span id="join-count">0</span></h2>
         <div class="chips" id="joined"></div>
@@ -425,6 +472,22 @@ select.text option{color:#1a0b3a}
       </div>
       <div class="hint" id="draw-need" style="font-weight:600;color:var(--yellow)"></div>
       <div class="hint">Drawings are kept secret. Names only show up in the results.</div>
+    </div>
+
+    <!-- POLICE: DESCRIBE + DRAW (live) -->
+    <div id="t-pdraw" class="hidden" style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <img class="poltitle hidden" alt="Police Description" style="max-height:90px">
+      <div class="gbar">
+        <div class="grp"><div class="count" id="pd-head" style="font-size:1.6rem"></div></div>
+        <div class="grp">
+          <div class="count" id="pd-count" style="font-size:1.2rem"></div>
+          <button class="btn ghost" id="btn-add-pd">⏱️ +1 min</button>
+          <button class="btn ghost" id="btn-pd-skip">⏭️ Skip round</button>
+          <button class="btn pink" id="btn-pd-fin">✅ Finished description</button>
+        </div>
+      </div>
+      <div class="hint" style="text-align:center">🕵️ Only the witness can see the suspect. Everyone else is drawing from the description. Their drawings show here live!</div>
+      <div class="livegrid" id="pd-grid"></div>
     </div>
 
     <!-- GUESS -->
@@ -454,12 +517,23 @@ select.text option{color:#1a0b3a}
       <div class="ptiles" id="bingo-tiles"></div>
     </div>
 
+    <!-- POLICE: JUDGING -->
+    <div id="t-judge" class="hidden" style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <img class="poltitle hidden" alt="Police Description" style="max-height:90px">
+      <div class="gbar">
+        <div class="grp"><div class="count" id="pj-head" style="font-size:1.6rem"></div></div>
+        <div class="grp"><button class="btn ghost" id="btn-pj-skip">⏭️ Skip round</button></div>
+      </div>
+      <div class="gview" id="pj-view"></div>
+    </div>
+
     <!-- RESULTS -->
     <div id="t-results" class="hidden" style="flex:1;display:flex;flex-direction:column;gap:14px">
       <div class="rtabs" id="rtabs"></div>
       <div class="rbody" id="rbody"></div>
       <div class="row-actions" style="justify-content:center">
         <button class="btn lime" id="btn-again">🔁 Play again</button>
+        <button class="btn pink hidden" id="btn-final">🏁 End game &amp; add up points</button>
         <button class="btn ghost" id="btn-end2">End room</button>
       </div>
     </div>
@@ -486,7 +560,7 @@ select.text option{color:#1a0b3a}
   </div>
 
   <div class="sx hidden" id="s-draw">
-    <div class="sprompt"><small>Draw this</small><div id="d-prompt"></div></div>
+    <div class="sprompt"><small id="d-small">Draw this</small><div id="d-prompt"></div></div>
     <div class="slotbar hidden" id="slotbar-d"></div>
     <div class="cvwrap"><canvas id="cv" width="800" height="600"></canvas><div class="cvlock hidden" id="cv-lock">⏰ Time's up!</div></div>
     <div class="tools" id="colors"></div>
@@ -517,6 +591,24 @@ select.text option{color:#1a0b3a}
     <div class="bstat" id="b-stat"></div>
     <p id="b-sub"></p>
     <div class="bgrid" id="b-grid"></div>
+  </div>
+
+  <div class="sx hidden" id="s-pdesc">
+    <div class="sprompt"><small>🚓 You are the witness!</small><div>Describe this suspect out loud. Don’t show anyone your screen!</div></div>
+    <div class="wanted big"><div class="wl">WANTED</div><img id="p-suspect" alt="The suspect"></div>
+    <div class="sticky"><button class="btn lime xl" id="btn-pdone">Finished description ✅</button></div>
+  </div>
+
+  <div class="sx hidden" id="s-pjudge">
+    <div class="pjhead"><div class="wanted"><div class="wl">SUSPECT</div><img id="pj-suspect" alt=""></div><div class="t" id="pj-t">Tap 🥇 🥈 🥉 on the drawings that look most like the suspect.</div></div>
+    <div class="gl" id="pj-list"></div>
+    <div class="sticky"><button class="btn lime xl" id="btn-pjudge">Confirm top 3 ✅</button></div>
+  </div>
+
+  <div class="sx center hidden" id="s-pwait">
+    <div class="bigemo" id="pw-e">🕵️</div>
+    <h2 id="pw-h"></h2>
+    <p id="pw-p"></p>
   </div>
 
   <div class="sx hidden" id="s-end">
@@ -640,7 +732,7 @@ if(roomParam) initStudent(roomParam);
    ===================================================================== */
 const DEF={mode:'guess',prompt:'',drawMin:5,guessMin:5,bingoMin:10,lines:4,places:4,wait:5,typo:true,view:'grid',slideSec:6,lock:true,duo:true};
 const LINES=(()=>{ const L=[]; for(let r=0;r<5;r++) L.push([0,1,2,3,4].map(c=>r*5+c)); for(let c=0;c<5;c++) L.push([0,1,2,3,4].map(r=>r*5+c)); L.push([0,6,12,18,24]); L.push([4,8,12,16,20]); return L; })();
-const T={ finishers:[], byPid:new Map(), use:new Map(), ending:false, code:null, peer:null, open:false, S:{...DEF}, phase:'lobby', round:1, players:new Map(), order:[], endsAt:null, endFired:false, locked:false,
+const T={ pUsed:new Set(), pLast:null, pSeen:new Set(), pTotals:new Map(), pDesc:null, pSuspect:null, pList:null, pProbed:false, pFake:false, judging:false, pFinal:false, pBusy:false, finishers:[], byPid:new Map(), use:new Map(), ending:false, code:null, peer:null, open:false, S:{...DEF}, phase:'lobby', round:1, players:new Map(), order:[], endsAt:null, endFired:false, locked:false,
   retries:0, view:'grid', slideIdx:0, slideTimer:0, slidePaused:false, galIdx:0, rtab:'scores', results:null, lastBcast:0, lastTick:-1, started:false };
 const DRAW_OPTS=[[0,'No timer'],[1,'1 minute'],[2,'2 minutes'],[3,'3 minutes'],[5,'5 minutes'],[8,'8 minutes'],[10,'10 minutes'],[15,'15 minutes']];
 const GUESS_OPTS=[[0,'No timer'],[1,'1 minute'],[2,'2 minutes'],[3,'3 minutes'],[5,'5 minutes'],[8,'8 minutes'],[10,'10 minutes'],[15,'15 minutes'],[20,'20 minutes']];
@@ -651,7 +743,7 @@ function segBuild(el,opts,cur,onPick){ el.innerHTML=''; opts.forEach(([v,label])
 
 let setupInit=false, setupMode='new';
 function initTeacher(){
-  ac();
+  ac(); loadPoliceArt();
   if(/[?&]reset\b/.test(location.search)){ try{ for(const k of Object.keys(localStorage)) if(k==='gw_room'||k.indexOf('gw_state_')===0) localStorage.removeItem(k); }catch(e){} }
   const saved=lsGet('gw_room');
   T.S=loadSettings();
@@ -673,7 +765,7 @@ function openSetup(mode){
     $('set-prompt').addEventListener('keydown',e=>{ if(e.key==='Enter') submitSetup(); });
   }
   const S=T.S;
-  $('set-prompt').value=S.prompt; $('set-draw').value=S.drawMin; $('set-guess').value=S.guessMin;
+  $('set-prompt').value=S.prompt==='Police Description'?'':S.prompt; $('set-draw').value=S.drawMin; $('set-guess').value=S.guessMin;
   $('set-bingo').value=S.bingoMin; $('set-lines').value=S.lines; $('set-places').value=S.places; $('set-wait').value=S.wait;
   S._mode=S.mode; applyModeUI();
   $('set-typo').checked=!!S.typo; $('set-lock').checked=!!S.lock; $('set-duo').checked=S.duo!==false;
@@ -690,14 +782,19 @@ function applyModeUI(){
   $('set-guess-wrap').classList.toggle('hidden',b); $('set-bingo-wrap').classList.toggle('hidden',!b);
   $('set-bingo-card').classList.toggle('hidden',!b); $('set-guess-opts').classList.toggle('hidden',b);
   $('set-prompt').placeholder=b?'e.g. Draw your favourite animal (needs 25+ drawings)':'e.g. Draw your favourite animal';
+  const pol=m==='police';
+  $('set-prompt-field').classList.toggle('hidden',pol); $('set-h2').textContent=pol?'2. Time':'2. What should everyone draw?';
+  $('set-draw-l').textContent=pol?'⏱️ Describe & draw time':'⏱️ Drawing time';
+  if(pol){ $('set-guess-wrap').classList.add('hidden'); $('set-guess-opts').classList.add('hidden'); }
+  $('set-police-card').classList.toggle('hidden',!pol); $('set-typo-l').classList.toggle('hidden',pol); $('set-lock-l').classList.toggle('hidden',pol);
 }
 function submitSetup(){
   const p=cleanName2($('set-prompt').value);
-  if(!p){ toast('Type what everyone should draw first ✏️'); $('set-prompt').focus(); return; }
+  if(!p&&(T.S._mode||T.S.mode)!=='police'){ toast('Type what everyone should draw first ✏️'); $('set-prompt').focus(); return; }
   const S=T.S;
   S.mode=S._mode||S.mode; delete S._mode;
   S.bingoMin=+$('set-bingo').value; S.lines=+$('set-lines').value; S.places=+$('set-places').value; S.wait=+$('set-wait').value;
-  S.prompt=p; S.drawMin=+$('set-draw').value; S.guessMin=+$('set-guess').value; S.typo=$('set-typo').checked; S.lock=$('set-lock').checked; S.duo=$('set-duo').checked;
+  S.prompt=(S.mode==='police')?'Police Description':p; S.drawMin=+$('set-draw').value; S.guessMin=+$('set-guess').value; S.typo=$('set-typo').checked; S.lock=$('set-lock').checked; S.duo=$('set-duo').checked;
   S.view=S._view||S.view; S.slideSec=+S._slide||6; delete S._view; delete S._slide;
   saveSettings(); hide('setup');
   if(setupMode==='edit'){ show('teacher'); T.view=S.view; renderAll(); bcastState(); toast('Settings saved'); }
@@ -716,6 +813,8 @@ function wireTeacher(){
   $('btn-start-guess').onclick=startGuess;
   $('btn-finish').onclick=finishRound;
   $('btn-again').onclick=playAgain;
+  $('btn-final').onclick=endPoliceGame; $('btn-add-pd').onclick=addMinute; $('btn-pd-skip').onclick=skipPolice; $('btn-pj-skip').onclick=skipPolice;
+  $('btn-pd-fin').onclick=()=>{ if(confirm('Finish the description now and go to judging?')) startJudge(); };
   $('btn-edit').onclick=()=>openSetup('edit');
   $('btn-end1').onclick=endRoom; $('btn-exit').onclick=endRoom; $('btn-end2').onclick=endRoom;
   $('btn-add-draw').onclick=addMinute; $('btn-add-guess').onclick=addMinute; $('btn-add-bingo').onclick=addMinute;
@@ -761,17 +860,20 @@ function joinUrl(){ return location.origin+location.pathname+'?room='+T.code; }
 
 /* ---- keep the room alive across a teacher refresh ---- */
 function saveState(){
-  const o={phase:T.phase,round:T.round,order:T.order,endsAt:T.endsAt,locked:T.locked,
+  const o={pol:{used:[...T.pUsed],last:T.pLast,seen:[...T.pSeen],totals:[...T.pTotals],desc:T.pDesc,sus:T.pSuspect},phase:T.phase,round:T.round,order:T.order,endsAt:T.endsAt,locked:T.locked,
     players:[...T.players.values()].map(p=>({cid:p.cid,name:p.name,pid:p.pid||null,board:p.board||null,marked:[...p.marked],free:p.free||[],place:p.place||0}))};
   lsSet('gw_state_'+T.code,JSON.stringify(o));
 }
 function restoreState(code){
+  T.pUsed=new Set(); T.pLast=null; T.pSeen=new Set(); T.pTotals=new Map(); T.pDesc=null; T.pSuspect=null; T.judging=false; T.pFinal=false;
   T.players=new Map(); T.order=[]; T.phase='lobby'; T.round=1; T.endsAt=null; T.locked=false; T.results=null; T.finishers=[]; T.byPid=new Map(); T.use=new Map(); T.ending=false;
   try{ const o=JSON.parse(lsGet('gw_state_'+code)||'null'); if(!o) return;
     T.phase=(o.phase==='results')?'lobby':(o.phase||'lobby'); T.round=o.round||1; const play=T.phase==='guess'||T.phase==='bingo';
     T.order=play?(o.order||[]):[]; T.endsAt=T.phase==='results'?null:o.endsAt; T.locked=!!o.locked;
     (o.players||[]).forEach(q=>{ const p=newPlayer(q.cid,q.name,play?q.pid:null); if(T.phase==='bingo'){ p.board=q.board||null; p.marked=new Set(q.marked||[]); p.free=Array.isArray(q.free)?q.free:(q.free?[q.free]:[]); p.place=q.place||0; } T.players.set(q.cid,p); });
     if(play&&T.order.length===0) T.phase='lobby';
+    const pl=o.pol||{}; T.pUsed=new Set(pl.used||[]); T.pLast=pl.last||null; T.pSeen=new Set(pl.seen||[]); T.pTotals=new Map(pl.totals||[]); T.pDesc=pl.desc||null; T.pSuspect=pl.sus||null;
+    if(T.S.mode==='police'){ if(T.phase==='judge'){ if(T.pDesc) T.pUsed.delete(T.pDesc); T.phase='lobby'; } else if(T.phase==='draw'&&!(T.pDesc&&T.pSuspect)) T.phase='lobby'; }
     for(const p of T.players.values()){ if(p.pid) T.byPid.set(p.pid,p); }
     if(T.phase==='bingo'){ T.finishers=[...T.players.values()].filter(p=>p.place).sort((x,y)=>x.place-y.place).map(p=>p.cid);
       for(const p of T.players.values()) if(p.board) p.board.forEach(pid=>T.use.set(pid,(T.use.get(pid)||0)+1)); }
@@ -789,9 +891,11 @@ function dropSubs(){ for(const [k,q] of [...T.players]) if(q.sub) T.players.dele
 function sendTo(p,o){ try{ if(p.conn&&p.conn.open) p.conn.send(o); }catch(e){} }
 function bcast(o){ for(const p of T.players.values()) sendTo(p,o); }
 function stateFor(p){
-  const pids=T.phase==='guess'||T.phase==='results'?T.order.map(cid=>{ const q=T.players.get(cid); return q&&q.pid; }).filter(Boolean):[];
+  const pids=T.phase==='guess'||T.phase==='results'||T.phase==='judge'?T.order.map(cid=>{ const q=T.players.get(cid); return q&&q.pid; }).filter(Boolean):[];
   const st={t:'state',phase:T.phase,mode:T.S.mode,round:T.round,prompt:T.S.prompt,left:tLeft(),locked:T.locked,name:p?p.name:'',
     hasPic:!!(p&&p.pic),needPic:!!(p&&!p.pic&&T.phase!=='lobby'),needPic2:!!(getSub(p)&&!getSub(p).pic&&T.phase!=='lobby'),duo:!!T.S.duo,pids,mine:p?[p,getSub(p)].filter(a=>a&&a.pid).map(a=>a.pid):[],done:!!(p&&p.done)};
+  if(T.S.mode==='police'){ const dsc=T.players.get(T.pDesc); st.police=true; st.role=(p&&T.pDesc&&p.cid===T.pDesc)?'describer':'artist'; st.dname=dsc?dsc.name:'';
+    if(st.role==='describer'&&T.pSuspect&&(T.phase==='draw'||T.phase==='judge')) st.suspect=T.pSuspect.url; }
   if(T.phase==='bingo'&&p){ st.board=p.board||[]; st.marked=[...p.marked]; st.names={}; for(const pid of p.marked){ const a=T.byPid.get(pid); if(a) st.names[pid]=a.name; } st.place=p.place||0; st.need=T.S.lines; st.wait=T.S.wait*1000; }
   return st;
 }
@@ -822,7 +926,8 @@ function handleStudent(conn,cid,d){
     p.have=new Set(Array.isArray(d.have)?d.have:[]);
     if(T.phase==='bingo'&&!p.board) assignBoard(p);      // someone who joins late still gets a card
     try{ conn.send(stateFor(p)); }catch(e){}
-    if(T.phase==='guess'||T.phase==='bingo') sendPics(p);
+    if(T.phase==='guess'||T.phase==='bingo'||T.phase==='judge') sendPics(p);
+    if(T.S.mode==='police'&&T.phase==='results'&&T.results&&!p.sub) sendTo(p,policeResultFor(p));
     saveState(); renderAll(); return;
   }
   const p=T.players.get(cid); if(!p||p.conn!==conn) return;
@@ -831,6 +936,9 @@ function handleStudent(conn,cid,d){
   else if(d.t==='pic'){ const tg=d.slot===2?(T.S.duo?ensureSub(p):null):p; if(tg) onPic(tg,d); }
   else if(d.t==='guess'){ if(T.phase==='guess'&&d.pid&&d.round===T.round&&!(T.locked)){ p.guesses[String(d.pid)]=String(d.text||'').slice(0,40); } }
   else if(d.t==='claim') onClaim(p,d);
+  else if(d.t==='live') onLive(p,d);
+  else if(d.t==='pdone'){ if(T.S.mode==='police'&&T.phase==='draw'&&cid===T.pDesc) startJudge(); }
+  else if(d.t==='judge') onJudge(p,d);
   else if(d.t==='done'){ if(T.phase==='guess'){ p.done=!!d.on; updateGuessCount(); } }
 }
 function onPic(p,d){
@@ -864,7 +972,8 @@ function tickTimer(){
 }
 function onTimeUp(){
   sndTimeUp();
-  if(T.phase==='draw'){ bcast({t:'collect'}); toast('⏰ Time’s up! Press “Start guessing” when you are ready.',6000); }
+  if(T.phase==='draw'&&T.S.mode==='police'){ toast('⏰ Time’s up! Collecting the drawings…',4000); setTimeout(startJudge,600); }
+  else if(T.phase==='draw'){ bcast({t:'collect'}); toast('⏰ Time’s up! Press “Start guessing” when you are ready.',6000); }
   else if(T.phase==='bingo'){ T.locked=true; bcast({t:'lock'}); toast('⏰ Time’s up! Showing the results…',4000); setTimeout(finishBingo,2000); }
   else if(T.phase==='guess'){ if(T.S.lock){ T.locked=true; bcast({t:'lock'}); } toast('⏰ Time’s up! Press “Finish round” to see the results.',6000); }
   saveState();
@@ -872,6 +981,7 @@ function onTimeUp(){
 
 /* ---- phase actions ---- */
 function startDraw(){
+  if(T.S.mode==='police'){ startPoliceRound(); return; }
   if(!T.players.size){ toast('Nobody has joined yet!'); return; }
   T.phase='draw'; T.locked=false; startTimer(T.S.drawMin);
   dropSubs(); for(const p of T.players.values()) clearP(p);
@@ -908,6 +1018,7 @@ function startGuess(){
 }
 function sendPics(p){
   if(!p.conn||!p.conn.open) return; let i=0;
+  if(T.S.mode==='police'&&!(T.phase==='judge'&&p.cid===T.pDesc)) return;
   const pids=T.phase==='bingo'?(p.board||[]):T.order.map(c=>{ const q=T.players.get(c); return q&&q.pid; }).filter(Boolean);
   for(const pid of pids){ const q=T.byPid.get(pid)||[...T.players.values()].find(x=>x.pid===pid); if(!q||!q.thumb||p.have.has(pid)) continue; p.have.add(pid);
     const msg={t:'pic',pid,data:q.thumb}; setTimeout(()=>{ try{ if(p.conn&&p.conn.open) p.conn.send(msg); }catch(e){} },40*(i++)); }
@@ -920,6 +1031,7 @@ function finishRound(){
   bcastState(); saveState(); renderAll();
 }
 function playAgain(){
+  if(T.S.mode==='police'){ startPoliceRound(); return; }
   T.round++; T.phase='lobby'; T.endsAt=null; T.locked=false; T.results=null; T.order=[]; dropSubs();
   for(const p of T.players.values()){ clearP(p); p.have=new Set(); }
   T.finishers=[]; T.ending=false; T.byPid=new Map(); T.use=new Map();
@@ -1055,25 +1167,246 @@ function resultFor(p){
   return {t:'results',score:row?row.score:0,possible:row?row.possible:0,rank:row?row.rank:0,of:R.rows.length,list};
 }
 
+/* =====================================================================
+   POLICE DESCRIPTION
+   One witness sees a suspect (head only) and describes it. Everyone else draws it.
+   The witness picks 1st / 2nd / 3rd. Suspect pictures live in /police (01.png to 40.png).
+   ===================================================================== */
+const POLICE_N=40, POLICE_DIR='police/', POLICE_EXTS=['png','jpg','jpeg','webp'], POLICE_PTS=[3,2,1];
+const PART={};
+function probeImg(u){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(true); i.onerror=()=>r(false); i.src=u; }); }
+async function probeFirst(base){ for(const e of POLICE_EXTS){ const u=POLICE_DIR+base+'.'+e; if(await probeImg(u)) return u; } return null; }
+async function loadPoliceArt(){
+  if(loadPoliceArt.done) return; loadPoliceArt.done=true;
+  for(const k of ['title','badge','backdrop','stamp']){ const u=await probeFirst(k); if(u) PART[k]=u; }
+  if(PART.badge){ const e=$('police-e'); if(e) e.innerHTML='<img src="'+PART.badge+'" alt="">'; }
+  if(PART.title) document.querySelectorAll('.poltitle').forEach(i=>{ i.src=PART.title; });
+  if(PART.backdrop) $('teacher').style.setProperty('--pol-bg','url("'+PART.backdrop+'")');
+  if(T.started) renderAll();
+}
+function fakeFace(i){
+  const skins=['#f2c9a0','#e0a878','#c68642','#8d5524','#ffdbb0','#b9835a'], hairs=['#1a1a1a','#6b3b1a','#d9a441','#c0392b','#888','#2b59ff'];
+  const s=skins[i%6], h=hairs[(i*5+1)%6];
+  let g='<rect width="400" height="400" fill="#dfe6f3"/>';
+  g+='<ellipse cx="200" cy="215" rx="105" ry="135" fill="'+s+'" stroke="#222" stroke-width="5"/>';
+  g+='<path d="M95 200 Q100 80 200 80 Q300 80 305 200 Q280 130 200 130 Q120 130 95 200Z" fill="'+h+'" stroke="#222" stroke-width="5"/>';
+  g+='<circle cx="160" cy="210" r="14" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="240" cy="210" r="14" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="162" cy="212" r="6" fill="#222"/><circle cx="238" cy="212" r="6" fill="#222"/>';
+  g+='<path d="M200 220 L188 268 L212 268" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>';
+  g+='<path d="M165 305 Q200 '+(325+(i%3)*10)+' 235 305" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round"/>';
+  if(i%3===0) g+='<rect x="85" y="75" width="230" height="36" rx="10" fill="#333"/><rect x="125" y="22" width="150" height="58" rx="14" fill="#333"/>';
+  if(i%4===1) g+='<circle cx="160" cy="210" r="26" fill="none" stroke="#222" stroke-width="6"/><circle cx="240" cy="210" r="26" fill="none" stroke="#222" stroke-width="6"/><path d="M186 210 L214 210" stroke="#222" stroke-width="6"/>';
+  if(i%5===2) g+='<path d="M150 285 Q200 262 250 285 Q200 292 150 285Z" fill="'+h+'" stroke="#222" stroke-width="4"/>';
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">'+g+'</svg>');
+}
+async function probeSuspects(){
+  if(T.pProbed) return;
+  const found=[];
+  await Promise.all(Array.from({length:POLICE_N},(_,i)=>(async()=>{ const id=String(i+1).padStart(2,'0'); const u=await probeFirst(id); if(u) found[i]={id,url:u}; })()));
+  T.pList=found.filter(Boolean); T.pFake=false;
+  if(!T.pList.length){ T.pList=Array.from({length:12},(_,i)=>({id:'x'+(i+1),url:fakeFace(i)})); T.pFake=true; }
+  T.pProbed=true;
+}
+function pickSuspect(){
+  let pool=T.pList.filter(x=>!T.pSeen.has(x.id));
+  if(!pool.length){ T.pSeen=new Set(); pool=T.pList.filter(x=>!T.pSuspect||x.id!==T.pSuspect.id); if(!pool.length) pool=T.pList; }
+  const s=pool[Math.floor(Math.random()*pool.length)]; T.pSeen.add(s.id); return s;
+}
+async function startPoliceRound(){
+  if(T.pBusy) return; T.pBusy=true;
+  try{
+    const ps=playerList().filter(p=>p.online);
+    if(ps.length<2){ toast('Police Description needs at least 2 players online'); return; }
+    await probeSuspects();
+    // nobody is the witness twice until every online player has had a turn
+    let cand=ps.filter(p=>!T.pUsed.has(p.cid));
+    if(!cand.length){ T.pUsed=new Set(); cand=ps.filter(p=>p.cid!==T.pLast); if(!cand.length) cand=ps; toast('🔄 Everyone has had a turn! Starting a new cycle.',4500); }
+    const d=cand[Math.floor(Math.random()*cand.length)];
+    T.pUsed.add(d.cid); T.pLast=d.cid; T.pDesc=d.cid; T.pSuspect=pickSuspect();
+    T.round++; T.phase='draw'; T.locked=false; T.pFinal=false; T.results=null; startTimer(T.S.drawMin);
+    dropSubs(); for(const p of T.players.values()){ clearP(p); p.have=new Set(); p.live=null; }
+    T.order=[]; T.byPid=new Map(); T.finishers=[]; T.ending=false; T.judging=false;
+    if(T.pFake&&!startPoliceRound.warned){ startPoliceRound.warned=true; toast('No suspect pictures found in the police folder yet, so placeholder faces are being used.',7000); }
+    bcastState(); saveState(); renderAll();
+  } finally { T.pBusy=false; }
+}
+function onLive(p,d){
+  if(T.S.mode!=='police'||T.phase!=='draw'||d.round!==T.round||typeof d.data!=='string'||d.data.length>60000||!d.data.startsWith('data:image/')) return;
+  const tg=d.slot===2?getSub(p):p; if(!tg||tg.cid===T.pDesc||tg.dev===T.pDesc) return;
+  const first=!tg.live; tg.live=d.data;
+  const lc=document.querySelector('#lt-'+CSS.escape(tg.cid)+' .lc');
+  if(!lc||first) { renderPDraw(); return; }
+  const im=lc.querySelector('img'); if(im&&!tg.pic){ im.src=d.data; im._s=d.data; }
+}
+function renderPDraw(){
+  if(T.phase!=='draw'||T.S.mode!=='police') return;
+  const dsc=T.players.get(T.pDesc);
+  $('pd-head').textContent='🗣️ Witness: '+(dsc?dsc.name:'?');
+  const arts=[...T.players.values()].filter(p=>p.dev!==T.pDesc);
+  const n=arts.length, cols=n<=3?Math.max(n,1):n<=4?2:n<=9?3:n<=16?4:n<=25?5:6;
+  const g=$('pd-grid'), key=arts.map(p=>p.cid).join('|')+'#'+cols;
+  if(g.dataset.key!==key){ g.dataset.key=key; g.style.setProperty('--cols',cols); g.innerHTML='';
+    arts.forEach(p=>{ const t=document.createElement('div'); t.className='plive'; t.id='lt-'+p.cid; t.innerHTML='<div class="lc"></div><div class="ln"></div>'; g.appendChild(t); }); }
+  let sent=0;
+  arts.forEach(p=>{
+    const t=document.getElementById('lt-'+p.cid); if(!t) return; if(p.pic) sent++;
+    const on=p.sub?(T.players.get(p.dev)||{}).online:p.online;
+    t.classList.toggle('ok',!!p.pic); t.classList.toggle('off',!on);
+    const src=p.pic||p.live, lc=t.firstChild; let im=lc.firstChild;
+    if(src){ if(!im||im.tagName!=='IMG'){ lc.textContent=''; im=document.createElement('img'); lc.appendChild(im); } if(im._s!==src){ im.src=src; im._s=src; } }
+    else if(!lc.textContent) lc.textContent='✏️';
+    t.lastChild.innerHTML=esc(p.name||(p.sub?'Second drawer':'…'))+' <small>'+(p.pic?'✅ sent':on?'drawing…':'📴 offline')+'</small>';
+  });
+  $('pd-count').textContent=sent+' of '+arts.length+' sent';
+}
+function startJudge(){
+  if(T.S.mode!=='police'||T.phase!=='draw'||T.judging) return;
+  T.judging=true; bcast({t:'collect'});
+  setTimeout(async()=>{
+    try{
+      if(T.phase!=='draw') return;
+      for(const [k,q] of [...T.players]) if(q.sub&&!q.pic) T.players.delete(k);
+      const arts=[...T.players.values()].filter(p=>p.pic&&p.dev!==T.pDesc);
+      if(!arts.length){ toast('Nobody has sent a drawing yet'); sendTo(T.players.get(T.pDesc)||{},{t:'toast',text:'Nobody has drawn anything yet! Wait for the drawers.'}); return; }
+      const used=new Set(); arts.forEach(p=>{ let id; do{ id='p'+rid(5); }while(used.has(id)); used.add(id); p.pid=id; });
+      T.order=shuffle(arts).map(p=>p.cid);
+      await Promise.all(arts.map(async p=>{ p.thumb=await genThumb(p.pic,THUMB_W,THUMB_H,.7); }));
+      T.byPid=new Map(arts.map(p=>[p.pid,p]));
+      T.phase='judge'; T.endsAt=null; T.locked=false;
+      for(const p of T.players.values()) p.have=new Set();
+      bcastState(); const d=T.players.get(T.pDesc); if(d) sendPics(d);
+      saveState(); renderAll();
+    } finally { T.judging=false; }
+  },1600);
+}
+function renderPJudge(){
+  const dsc=T.players.get(T.pDesc); $('pj-head').textContent='🕵️ '+(dsc?dsc.name:'The witness')+' is choosing the top 3…';
+  const g=$('pj-view'), list=picList(), key=list.map(i=>i.pid).join();
+  if(g.dataset.key===key) return; g.dataset.key=key; g.innerHTML='';
+  const n=list.length; const cols=n<=1?1:n<=3?n:n<=4?2:n<=6?3:n<=9?3:n<=12?4:n<=16?4:n<=20?5:n<=30?6:7;
+  const grid=document.createElement('div'); grid.className='ggrid'; grid.style.setProperty('--cols',cols); grid.style.setProperty('--rows',Math.ceil(n/cols));
+  list.forEach(it=>grid.appendChild(picEl(it))); g.appendChild(grid);
+}
+function onJudge(p,d){
+  if(T.S.mode!=='police'||T.phase!=='judge'||p.cid!==T.pDesc||d.round!==T.round||!Array.isArray(d.picks)) return;
+  const need=Math.min(3,T.order.length), picks=d.picks.map(String);
+  if(picks.length!==need||new Set(picks).size!==need||!picks.every(x=>T.byPid.has(x))) return;
+  finishPolice(picks);
+}
+function finishPolice(picks){
+  const dsc=T.players.get(T.pDesc);
+  const top=picks.map((pid,i)=>{ const a=T.byPid.get(pid), pts=POLICE_PTS[i];
+    const t=T.pTotals.get(a.cid)||{name:a.name,pts:0,w:0}; t.name=a.name; t.pts+=pts; if(i===0) t.w=(t.w||0)+1; T.pTotals.set(a.cid,t);
+    return {place:i+1,pts,name:a.name,dev:a.dev,cid:a.cid,pid,img:a.pic||a.thumb,thumb:a.thumb}; });
+  T.results={mode:'police',final:false,suspect:T.pSuspect.url,desc:dsc?dsc.name:'',top,round:T.round};
+  T.phase='results'; T.endsAt=null; T.rtab='reveal';
+  sendResultsPolice(); bcastState(); saveState(); renderAll();
+}
+function skipPolice(){
+  if(!confirm('Skip this round? Nobody gets points, and the witness keeps their turn.')) return;
+  T.pUsed.delete(T.pDesc); T.phase='lobby'; T.endsAt=null; T.order=[]; T.judging=false;
+  saveState(); bcastState(); renderAll(); toast('Round skipped. Press Start game for a new witness.');
+}
+function endPoliceGame(){
+  if(!confirm('End the game and add up everyone’s points?')) return;
+  T.pFinal=true; T.results={mode:'police',final:true,round:T.round}; T.phase='results'; T.endsAt=null; T.rtab='podium';
+  sendResultsPolice(); bcastState(); saveState(); renderAll();
+}
+function devPts(dev){ let s=0; for(const k of [dev,dev+'~2']){ const t=T.pTotals.get(k); if(t) s+=t.pts; } return s; }
+function boardRows(){
+  const m=new Map(); for(const [k,t] of T.pTotals) m.set(k,{name:t.name,pts:t.pts,w:t.w||0,cid:k});
+  for(const q of T.players.values()){ if(!q.name) continue; if(!m.has(q.cid)) m.set(q.cid,{name:q.name,pts:0,w:0,cid:q.cid}); else m.get(q.cid).name=q.name; }
+  const rows=[...m.values()].sort((a,b)=>b.pts-a.pts||a.name.localeCompare(b.name));
+  let rk=0,last=null; rows.forEach((r,i)=>{ if(r.pts!==last){ rk=i+1; last=r.pts; } r.rank=rk; });
+  return rows;
+}
+function policeResultFor(p){
+  const R=T.results, dev=p.dev||p.cid;
+  if(R.final){ const rows=boardRows(); const mine=rows.filter(r=>r.cid===dev||r.cid===dev+'~2'); const rank=mine.length?Math.min(...mine.map(r=>r.rank)):0;
+    return {t:'results',mode:'police',final:true,total:devPts(dev),rank,board:rows.slice(0,10).map(r=>({name:r.name,pts:r.pts,rank:r.rank}))}; }
+  return {t:'results',mode:'police',final:false,suspect:R.suspect,desc:R.desc,round:R.round,isDesc:dev===T.pDesc,total:devPts(dev),
+    top:R.top.map(x=>({place:x.place,pts:x.pts,name:x.name,dev:x.dev,img:x.thumb})),mine:R.top.filter(x=>x.dev===dev).map(x=>({place:x.place,pts:x.pts}))};
+}
+function sendResultsPolice(){ for(const p of T.players.values()) if(!p.sub) sendTo(p,policeResultFor(p)); }
+
+function renderPoliceResults(R){
+  const tabs=R.final?[['podium','🏆 Podium'],['total','🏅 Leaderboard']]:[['reveal','🕵️ The suspect'],['all','🖼️ All drawings'],['total','🏅 Total points']];
+  if(!tabs.some(t=>t[0]===T.rtab)) T.rtab=tabs[0][0];
+  const bar=$('rtabs'); bar.innerHTML='';
+  tabs.forEach(([k,l])=>{ const b=document.createElement('button'); b.textContent=l; b.className=T.rtab===k?'on':''; b.onclick=()=>{ T.rtab=k; renderResults(); }; bar.appendChild(b); });
+  const body=$('rbody'), key=(R.final?'F':'R'+R.round)+'|'+T.rtab+'|'+boardRows().length;
+  if(body.dataset.pk===key&&body.children.length) return;
+  body.dataset.pk=key; body.innerHTML='';
+  if(T.rtab==='reveal') polReveal(body,R);
+  else if(T.rtab==='all') polAll(body,R);
+  else if(T.rtab==='total') polTotal(body);
+  else polPodium(body);
+}
+function polReveal(body,R){
+  const medals=['🥇','🥈','🥉'], n=R.top.length;
+  const w=document.createElement('div'); w.className='polreveal';
+  const sw=document.createElement('div'); sw.className='stampwrap';
+  sw.innerHTML='<div class="wanted big"><div class="wl">THE SUSPECT</div><img alt="The suspect"></div>'+(PART.stamp?'<img class="polstamp" alt="">':'<div class="polstamp">CASE CLOSED</div>');
+  sw.querySelector('.wanted img').src=R.suspect; if(PART.stamp) sw.querySelector('img.polstamp').src=PART.stamp;
+  const stamp=sw.querySelector('.polstamp'); stamp.style.animationDelay=(.8+n*.9+.1)+'s';
+  w.appendChild(sw);
+  const tl=document.createElement('div'); tl.className='toplist';
+  tl.innerHTML='<div class="hint" style="font-size:1.25rem;text-align:center">🕵️ <b>'+esc(R.desc)+'</b> picked the closest drawings:</div>';
+  R.top.forEach((x,i)=>{ const c=document.createElement('div'); c.className='topcard t'+x.place; c.style.animationDelay=(.8+(n-1-i)*.9)+'s';
+    c.innerHTML='<div class="pic"><img alt=""></div><div><div class="tm">'+medals[i]+'</div><div class="tn">'+esc(x.name)+'</div><div class="tp">+'+x.pts+' point'+(x.pts>1?'s':'')+'</div></div>';
+    c.querySelector('img').src=x.img; tl.appendChild(c);
+    setTimeout(()=>{ if(i===0){ sndFanfare(); FX.burst(200); } else sndPop(); },(.8+(n-1-i)*.9)*1000); });
+  w.appendChild(tl); body.appendChild(w);
+}
+function polAll(body,R){
+  const g=document.createElement('div'); g.className='mgrid';
+  const sc=document.createElement('div'); sc.className='mcard top'; sc.innerHTML='<div class="pic"><img alt=""></div><div class="who"><div>🕵️ The suspect</div></div>'; sc.querySelector('img').src=R.suspect; g.appendChild(sc);
+  T.order.forEach((cid,i)=>{ const a=T.players.get(cid); if(!a) return; const t=R.top.find(x=>x.cid===cid);
+    const c=document.createElement('div'); c.className='mcard'+(t?' top':''); c.style.animationDelay=(i*.05)+'s';
+    c.innerHTML='<div class="pic"><img alt=""></div><div class="who"><div>'+(t?['🥇','🥈','🥉'][t.place-1]+' ':'')+esc(a.name)+'</div></div>'; c.querySelector('img').src=a.pic||a.thumb; g.appendChild(c); });
+  body.appendChild(g);
+}
+function polTotal(body){
+  const rows=boardRows(), max=Math.max(1,...rows.map(r=>r.pts));
+  const b=document.createElement('div'); b.className='board';
+  b.innerHTML='<div class="hint" style="text-align:center">Points: 1st = 3, 2nd = 2, 3rd = 1</div>';
+  rows.forEach((r,i)=>{ const d=document.createElement('div'); d.className='srow'+(r.rank===1&&r.pts>0?' first':''); d.style.animationDelay=(i*0.05)+'s';
+    const medal=r.pts>0?(r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':ordinal(r.rank)):ordinal(r.rank);
+    d.innerHTML='<div class="bar"></div><div class="rk">'+medal+'</div><div class="nm">'+esc(r.name)+'</div><div class="of">'+(r.w?r.w+' × 1st':'')+'</div><div class="sc">'+r.pts+'</div>';
+    b.appendChild(d); setTimeout(()=>{ d.firstChild.style.width=(r.pts/max*100)+'%'; },80); });
+  body.appendChild(b);
+}
+function polPodium(body){ renderPodium(body,{unit:' points',rows:boardRows().map(r=>({name:r.name,score:r.pts}))}); }
+
 /* ---- teacher rendering ---- */
 function renderAll(){
   if(!T.started) return;
   const ph=T.phase;
   const bingo=T.S.mode==='bingo';
   $('t-lobby').classList.toggle('hidden',ph!=='lobby');
-  ['draw','guess','bingo','results'].forEach(k=>$('t-'+k).classList.toggle('hidden',ph!==k));
+  const police=T.S.mode==='police'; const view=(police&&ph==='draw')?'pdraw':ph;
+  ['draw','pdraw','guess','bingo','judge','results'].forEach(k=>$('t-'+k).classList.toggle('hidden',view!==k));
+  $('teacher').classList.toggle('pol',police);
   // steps bar
-  const names=['Lobby','Draw',bingo?'Bingo':'Guess','Results'], keys=['lobby','draw',bingo?'bingo':'guess','results']; const idx=keys.indexOf(ph);
+  const names=police?['Lobby','Witness & draw','Judging','Results']:['Lobby','Draw',bingo?'Bingo':'Guess','Results'], keys=police?['lobby','draw','judge','results']:['lobby','draw',bingo?'bingo':'guess','results']; const idx=keys.indexOf(ph);
   $('steps').innerHTML=names.map((n,i)=>'<span class="step '+(i===idx?'on':i<idx?'done':'')+'">'+(i<idx?'✓ ':(i+1)+'. ')+n+'</span>').join('');
   $('lobby-prompt').textContent=T.S.prompt; $('draw-prompt').textContent=T.S.prompt;
   $('lobby-mode').textContent=bingo?'🎱 Bingo: first to complete '+(T.S.lines===12?'the full card':T.S.lines+' line'+(T.S.lines>1?'s':''))+' · stops after '+ordinal(T.S.places)+' place · needs 25+ drawings':'🎨 Draw & Guess';
   if(T.S.duo) $('lobby-mode').textContent+=' · 👥 2 drawers per iPad allowed';
+  if(police){ $('lobby-mode').textContent='🚓 Police Description · one witness describes a suspect, everyone else draws it · the witness picks the top 3 (3 / 2 / 1 points)'+(T.S.duo?' · 👥 2 drawers per iPad allowed':''); $('lobby-small').textContent='Today’s activity'; $('lobby-prompt').textContent='🚓 Police Description'; }
+  else $('lobby-small').textContent='Everyone will draw';
+  $('btn-start-draw').textContent=police?'Start game ▶':'Start drawing ▶';
   $('btn-start-guess').textContent=bingo?'Start bingo ▶':'Start guessing ▶';
   renderLobbyBits(); updateDrawCount();
   if(ph==='draw') renderDrawTiles();
   if(ph==='guess') renderGuess();
   if(ph==='bingo') renderBingo();
   if(ph==='results') renderResults();
+  if(police&&ph==='draw') renderPDraw();
+  if(police&&ph==='judge') renderPJudge();
+  document.querySelectorAll('.poltitle').forEach(i=>i.classList.toggle('hidden',!(police&&PART.title)));
+  $('btn-final').classList.toggle('hidden',!(police&&ph==='results'&&!T.pFinal));
+  $('btn-again').classList.toggle('hidden',police&&ph==='results'&&T.pFinal);
+  $('btn-again').textContent=police?'🔁 Play again (new witness)':'🔁 Play again';
   tickTimer();
 }
 function playerList(){ return [...T.players.values()].filter(p=>!p.sub); }
@@ -1089,7 +1422,7 @@ function renderLobbyBits(){
     c.querySelector('.x').onclick=ev=>{ ev.stopPropagation(); if(confirm('Remove '+dname(p)+' from the room?')){ sendTo(p,{t:'kick'}); T.players.delete(p.cid); T.players.delete(p.cid+'~2'); saveState(); renderAll(); } };
     el.appendChild(c); });
   if(!ps.length) el.innerHTML='<span class="hint">Waiting for players… scan the QR code 📱</span>';
-  if(T.phase==='draw') renderDrawTiles();
+  if(T.phase==='draw'){ renderDrawTiles(); if(T.S.mode==='police') renderPDraw(); }
 }
 function updateDrawCount(){
   if(T.phase!=='draw') return; const all=[...T.players.values()]; const done=all.filter(p=>p.pic).length;
@@ -1146,6 +1479,7 @@ function stepPic(d){ if(T.view==='slide'){ T.slideIdx+=d; showSlide(); runSlide(
 /* ---- results ---- */
 function renderResults(){
   const R=T.results; if(!R) return;
+  if(R.mode==='police') return renderPoliceResults(R);
   if(R.mode==='bingo') return renderBingoResults(R);
   const tabs=[['scores','🏅 Player scores'],['guessed','🎯 Most guessed'],['podium','🏆 Podium']];
   const bar=$('rtabs'); bar.innerHTML='';
@@ -1187,7 +1521,7 @@ function renderPodium(body,R){
   const order=[1,0,2]; // 2nd, 1st, 3rd on screen
   order.forEach(ix=>{ const g=top[ix]; const s=document.createElement('div'); s.className='pstep p'+(ix+1);
     if(!g){ s.style.visibility='hidden'; s.innerHTML='<div class="blk"></div>'; pod.appendChild(s); return; }
-    s.innerHTML='<div class="who">'+(ix===0?'<span class="crown">👑</span>':'')+g.names.map(esc).join('<br>')+'</div><div class="blk"><b>'+(ix+1)+'</b><small>'+g.score+' correct</small></div>';
+    s.innerHTML='<div class="who">'+(ix===0?'<span class="crown">👑</span>':'')+g.names.map(esc).join('<br>')+'</div><div class="blk"><b>'+(ix+1)+'</b><small>'+g.score+(R.unit||' correct')+'</small></div>';
     pod.appendChild(s); });
   w.appendChild(pod); body.appendChild(w);
   const delays={2:200,1:1300,0:2500};
@@ -1201,7 +1535,7 @@ function initStudent(code){
   hide('landing'); show('student');
   const S={code,cid:null,name:'',peer:null,conn:null,joined:false,kicked:false,tries:0,
     phase:'lobby',round:0,prompt:'',submitted:false,dirty:false,picData:null,pids:[],mine:[],pics:{},guesses:{},cur:0,has2:false,name2:'',slots:[{},{}],duo:false,done:false,locked:false,
-    left:null,leftAt:0,timeUp:false,results:null,strokes:[],board:[],marked:new Set(),names:{},place:0,need:4,waitMs:5000,waitUntil:0};
+    left:null,leftAt:0,timeUp:false,results:null,strokes:[],board:[],marked:new Set(),names:{},place:0,need:4,waitMs:5000,waitUntil:0,picks:[null,null,null],judged:false,pdSent:false,role:'',dname:'',police:false};
   S.cid=lsGet('gw_cid_'+code)||('c'+rid(12)); lsSet('gw_cid_'+code,S.cid);
   S.name=lsGet('gw_name')||'';
   const SAVE='gw_s_'+code;
@@ -1211,7 +1545,7 @@ function initStudent(code){
   const send=o=>{ try{ if(S.conn&&S.conn.open) S.conn.send(o); }catch(e){} };
 
   // ---------- screens ----------
-  const SCREENS=['s-join','s-wait','s-draw','s-sent','s-guess','s-bingo','s-end'];
+  const SCREENS=['s-join','s-wait','s-draw','s-sent','s-guess','s-bingo','s-end','s-pdesc','s-pjudge','s-pwait'];
   function go(id){ SCREENS.forEach(s=>$(s).classList.toggle('hidden',s!==id)); S.screen=id; window.scrollTo(0,0); }
   function setDot(on){ $('s-dot').classList.toggle('on',!!on); }
   function setChip(){ const c=$('s-chip'); if(S.name&&S.joined){ c.textContent=S.name; c.classList.remove('hidden'); } else c.classList.add('hidden'); }
@@ -1297,6 +1631,73 @@ function initStudent(code){
   $('btn-add2').onclick=()=>{ if(S.phase!=='draw'||S.has2||S.timeUp) return; ac(); S.has2=true; send({t:'duo'}); switchSlot(1); go('s-draw'); toast('Pass the iPad! Second person: draw and type your name ✏️',5000); renderSlotbar(); updateSendBtn(); };
   buildTools();
 
+  // ---------- police description (witness + sketch artists) ----------
+  let liveSig='';
+  function sendLive(){   // the teacher watches every drawing live: send a small snapshot whenever it changes
+    if(!S.police||S.role==='describer'||S.phase!=='draw'||S.timeUp||S.screen!=='s-draw') return;
+    const sig=S.cur+':'+S.strokes.length+':'+(cur?cur.p.length:0); if(sig===liveSig) return; liveSig=sig;
+    try{ const c=document.createElement('canvas'); c.width=240; c.height=180; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,240,180); x.drawImage(cv,0,0,240,180);
+      send({t:'live',data:c.toDataURL('image/jpeg',.5),round:S.round,slot:S.cur?2:1}); }catch(e){}
+  }
+  setInterval(sendLive,1500);
+  function pwait(h,p,e){ $('pw-h').textContent=h; $('pw-p').textContent=p; $('pw-e').textContent=e; if(S.screen!=='s-pwait') go('s-pwait'); }
+  function updatePdone(){ const b=$('btn-pdone'); b.disabled=S.pdSent; b.textContent=S.pdSent?'⏳ Collecting the drawings…':'Finished description ✅'; }
+  $('btn-pdone').onclick=()=>{ if(S.pdSent) return; if(!confirm('Are you finished describing the suspect?')) return; S.pdSent=true; send({t:'pdone',round:S.round}); updatePdone(); };
+  function need3(){ return Math.min(3,S.pids.length); }
+  let judgeRaf=0; function schedJudge(){ if(judgeRaf) return; judgeRaf=requestAnimationFrame(()=>{ judgeRaf=0; renderJudge(); }); }
+  function renderJudge(){
+    if(S.screen!=='s-pjudge') return;
+    const host=$('pj-list'); host.innerHTML=''; const n=need3();
+    S.pids.forEach((pid,i)=>{
+      const k=S.picks.indexOf(pid); const c=document.createElement('div'); c.className='gcard pjcard'+(k>=0?' picked':'');
+      const pic=document.createElement('div'); pic.className='pic'+(S.pics[pid]?'':' missing');
+      if(S.pics[pid]){ const im=document.createElement('img'); im.src=S.pics[pid]; pic.appendChild(im); } else pic.textContent='⏳ loading…';
+      const num=document.createElement('div'); num.className='num'; num.textContent=i+1; pic.appendChild(num);
+      if(k>=0&&k<n){ const b=document.createElement('div'); b.className='badge'; b.textContent=['🥇','🥈','🥉'][k]; pic.appendChild(b); }
+      c.appendChild(pic);
+      const m=document.createElement('div'); m.className='meds';
+      [['🥇 1st',0],['🥈 2nd',1],['🥉 3rd',2]].slice(0,n).forEach(([l,j])=>{ const b=document.createElement('button'); b.textContent=l; if(S.picks[j]===pid) b.classList.add('on');
+        b.onclick=()=>{ if(S.picks[j]===pid) S.picks[j]=null; else { const o=S.picks.indexOf(pid); if(o>=0) S.picks[o]=null; S.picks[j]=pid; } renderJudge(); }; m.appendChild(b); });
+      c.appendChild(m); host.appendChild(c);
+    });
+    const ok=n>0&&S.picks.slice(0,n).every(Boolean); const b=$('btn-pjudge'); b.disabled=!ok; b.textContent=ok?'Confirm top '+n+' ✅':'Pick the top '+n+'…';
+    $('pj-t').textContent='Tap 🥇 🥈 🥉 on the '+n+' drawings that look most like the suspect.';
+  }
+  $('btn-pjudge').onclick=()=>{ const n=need3(), picks=S.picks.slice(0,n); if(!n||!picks.every(Boolean)) return; if(!confirm('Send these as your top '+n+'?')) return;
+    send({t:'judge',picks,round:S.round}); S.judged=true; pwait('✅ Picks sent!','Look at the big screen to see the results.','🎉'); };
+  function policeState(d){   // returns true when this state message was fully handled here
+    const desc=d.role==='describer';
+    if(d.phase==='draw'&&desc){ S.timeUp=false; applyDrawLock(); $('p-suspect').src=d.suspect||''; if(S.screen!=='s-pdesc') go('s-pdesc'); updatePdone(); return true; }
+    if(d.phase==='judge'){
+      if(desc){ S.pids=d.pids||[]; if(d.suspect) $('pj-suspect').src=d.suspect;
+        if(S.judged) pwait('✅ Picks sent!','Look at the big screen to see the results.','🎉'); else { if(S.screen!=='s-pjudge') go('s-pjudge'); renderJudge(); } }
+      else pwait('🕵️ '+(d.dname||'The witness')+' is choosing…','The top 3 drawings will be shown on the big screen!','🕵️');
+      return true; }
+    return false;
+  }
+  function showPoliceResults(r){
+    S.results=r; go('s-end'); const sc=$('e-score'); sc.classList.remove('hidden'); const host=$('e-list'); host.innerHTML='';
+    if(r.final){
+      $('e-emo').textContent=r.rank===1&&r.total>0?'🏆':'🏁'; $('e-title').textContent='Game over!';
+      sc.textContent=r.total+' point'+(r.total===1?'':'s');
+      $('e-sub').textContent=r.rank?'You finished '+ordinalS(r.rank)+'. Final leaderboard:':'Final leaderboard:';
+      (r.board||[]).forEach(x=>{ const c=document.createElement('div'); c.className='gcard'; const t=document.createElement('div'); t.className='res ok'; t.style.fontSize='1.3rem';
+        t.textContent=(x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':ordinalS(x.rank))+' '+x.name+' — '+x.pts; c.appendChild(t); host.appendChild(c); });
+      if(r.rank===1&&r.total>0) FX.burst(160); return;
+    }
+    const mine=r.mine||[], best=mine.length?Math.min(...mine.map(m=>m.place)):0;
+    $('e-emo').textContent=r.isDesc?'🕵️':best?['','🥇','🥈','🥉'][best]:'🏁';
+    $('e-title').textContent=r.isDesc?'Great describing!':best?'You came '+ordinalS(best)+'!':'Round over!';
+    sc.textContent=r.total+' point'+(r.total===1?'':'s')+' total';
+    $('e-sub').textContent=r.isDesc?'Here are the drawings you picked:':'Here is the suspect, and the top '+(r.top||[]).length+' drawings:';
+    const s=document.createElement('div'); s.className='wanted big'; s.style.margin='0 auto';
+    s.innerHTML='<div class="wl">THE SUSPECT</div><img alt="The suspect">'; s.querySelector('img').src=r.suspect||''; host.appendChild(s);
+    (r.top||[]).forEach(x=>{ const c=document.createElement('div'); c.className='gcard'+(x.dev===S.cid?' mine':'');
+      const pic=document.createElement('div'); pic.className='pic'; if(x.img){ const im=document.createElement('img'); im.src=x.img; pic.appendChild(im); } c.appendChild(pic);
+      const t=document.createElement('div'); t.className='res ok'; t.textContent=['🥇','🥈','🥉'][x.place-1]+' '+x.name+' (+'+x.pts+')'; c.appendChild(t); host.appendChild(c); });
+    if(best===1) FX.burst(140);
+  }
+
   // ---------- guessing ----------
   function renderGuessList(){
     const host=$('g-list'); host.innerHTML='';
@@ -1353,6 +1754,7 @@ function initStudent(code){
 
   // ---------- results ----------
   function showResults(r){
+    if(r.mode==='police'){ showPoliceResults(r); return; }
     S.results=r; go('s-end');
     const sc=$('e-score'); sc.classList.remove('hidden');
     if(r.mode==='bingo'){
@@ -1376,7 +1778,7 @@ function initStudent(code){
 
   // ---------- messages from the teacher ----------
   function resetRound(round){
-    S.round=round; S.strokes=[]; S.submitted=false; S.dirty=false; S.picData=null; S.pids=[]; S.mine=[]; S.pics={}; S.guesses={}; S.done=false; S.locked=false; S.timeUp=false; S.results=null; S.board=[]; S.marked=new Set(); S.names={}; S.place=0; S.waitUntil=0;
+    S.round=round; S.picks=[null,null,null]; S.judged=false; S.pdSent=false; liveSig=''; S.strokes=[]; S.submitted=false; S.dirty=false; S.picData=null; S.pids=[]; S.mine=[]; S.pics={}; S.guesses={}; S.done=false; S.locked=false; S.timeUp=false; S.results=null; S.board=[]; S.marked=new Set(); S.names={}; S.place=0; S.waitUntil=0;
     S.cur=0; S.has2=false; S.name2=''; S.slots=[{},{}]; $('d-name').value=S.name||''; $('d-name-label').textContent='Your real name (so others can guess you)';
     redraw(); applyDrawLock(); renderSlotbar(); save();
   }
@@ -1387,7 +1789,9 @@ function initStudent(code){
       if(d.round!=null&&d.round!==S.round){ resetRound(d.round); }
       S.prompt=d.prompt||''; S.phase=d.phase; S.locked=!!d.locked; S.duo=!!d.duo;
       if(d.name&&!S.name){ S.name=d.name; }
-      $('d-prompt').textContent=S.prompt; setChip(); setLeft(d.left);
+      S.police=!!d.police; S.role=d.role||''; S.dname=d.dname||'';
+      $('d-prompt').textContent=d.police?'🚓 Listen to '+(S.dname||'the witness')+' describe the suspect, then draw their face!':S.prompt; $('d-small').textContent=d.police?'Police sketch artist':'Draw this'; setChip(); setLeft(d.left);
+      if(d.police&&policeState(d)) return;
       if(S.phase==='lobby'){ if(S.screen!=='s-wait') go('s-wait'); }
       else if(S.phase==='draw'){
         S.timeUp=false; applyDrawLock();
@@ -1410,7 +1814,7 @@ function initStudent(code){
       }
       else if(S.phase==='results'){ if(S.screen!=='s-end'){ go('s-end'); $('e-title').textContent='Round over!'; $('e-sub').textContent='Look at the big screen for the results.'; $('e-score').classList.add('hidden'); $('e-list').innerHTML=''; $('e-emo').textContent='🏁'; } }
     }
-    else if(d.t==='pic'){ if(d.pid&&d.data){ S.pics[d.pid]=d.data; if(S.screen==='s-bingo') schedBoard(); const slot=document.querySelector('#g-list .pic[data-pid="'+d.pid+'"]'); if(slot){ const had=slot.querySelector('img'); if(!had){ slot.classList.remove('missing'); slot.firstChild&&slot.firstChild.nodeType===3&&slot.removeChild(slot.firstChild); const im=document.createElement('img'); im.src=d.data; slot.insertBefore(im,slot.firstChild); } } } }
+    else if(d.t==='pic'){ if(d.pid&&d.data){ S.pics[d.pid]=d.data; if(S.screen==='s-bingo') schedBoard(); if(S.screen==='s-pjudge') schedJudge(); const slot=document.querySelector('#g-list .pic[data-pid="'+d.pid+'"]'); if(slot){ const had=slot.querySelector('img'); if(!had){ slot.classList.remove('missing'); slot.firstChild&&slot.firstChild.nodeType===3&&slot.removeChild(slot.firstChild); const im=document.createElement('img'); im.src=d.data; slot.insertBefore(im,slot.firstChild); } } } }
     else if(d.t==='timer'){ setLeft(d.left); }
     else if(d.t==='collect'){ autoSubmit(); }
     else if(d.t==='lock'){ setGuessLocked(true); if(S.phase==='bingo') renderBoard(); }
@@ -1421,6 +1825,7 @@ function initStudent(code){
     }
     else if(d.t==='finish'){ if(!(S.place&&d.cid===S.cid)) toast('🎉 '+d.name+' got BINGO! ('+ordinalS(d.place)+')',4000); }
     else if(d.t==='results'){ showResults(d); }
+    else if(d.t==='toast'){ toast(d.text||''); S.pdSent=false; if(S.screen==='s-pdesc') updatePdone(); }
     else if(d.t==='kick'){ S.kicked=true; try{S.peer&&S.peer.destroy();}catch(e){} lsDel(SAVE); $('removed').classList.remove('hidden'); }
     else if(d.t==='end'){ S.kicked=true; try{S.peer&&S.peer.destroy();}catch(e){} lsDel(SAVE); $('removed-h').textContent='The game is over'; $('removed-p').textContent='Thanks for playing! Ask your teacher to start a new room.'; $('removed').classList.remove('hidden'); }
   }

@@ -24,6 +24,23 @@ Pick **Bingo** in setup. Everyone draws as normal (needs **25+ drawings**), then
 - First to complete the chosen number of lines (default **4**; rows, columns and diagonals all count) is 1st. The game stops after the chosen number of finishers (default **4th place**), or when the bingo timer ends, or when you press **End game**.
 - Results tabs: **Podium** (1st-3rd, 4th listed underneath), **Standings** (lines and squares for everyone), **Pictures** (how often each drawing was spotted).
 
+## Activity 3: Police Description 🚓
+Pick **Police Description** in setup (no topic to type, just the time). Needs at least 2 players.
+1. **Start game.** A random player becomes the **witness**. They see a suspect (head only) on their own iPad. Nobody else can see it.
+2. The witness describes the suspect out loud. Everyone else draws it. The teacher's big screen shows **every drawing live** as it is being drawn.
+3. The witness presses **Finished description** (the teacher also has a backup button). Everyone's drawing is collected.
+4. The witness sees the suspect plus all the drawings and picks **1st, 2nd and 3rd**. Points: 3 / 2 / 1.
+5. The big screen reveals the suspect (CASE CLOSED stamp) and the top 3. Tabs: **The suspect**, **All drawings**, **Total points**.
+6. **Play again (new witness)** picks a different random witness. Nobody is the witness twice until every player online has had a turn, then a new cycle starts. Suspects also do not repeat until all have been used.
+7. **End game & add up points** shows the podium and leaderboard (and each student sees their total).
+- **Skip round** (teacher) cancels the round with no points, and that witness keeps their turn.
+- Two students sharing an iPad (duo) both draw as separate artists and score separately.
+- If the timer runs out, drawings are collected and judging starts automatically.
+
+### Suspect pictures
+Put them in the **police** folder next to `index.html`: `01.png` to `40.png` (.jpg/.jpeg/.webp also work). Head only, plain background. The game uses whichever numbers exist. With none, it uses simple placeholder faces so you can test.
+`police/prompts.html` has the 40 ChatGPT prompts (with Copy buttons) plus 4 art prompts. Optional art, same folder: `title.png` (banner), `badge.png` (activity tile icon), `backdrop.jpg` (big-screen background), `stamp.png` (CASE CLOSED stamp).
+
 ## Marking
 Capitals, spaces, accents and punctuation are ignored. "Ella" matches "Ella Smith". Optional (on by default): one typo is forgiven for names of 5+ letters. Points = number of pictures you correctly named.
 
